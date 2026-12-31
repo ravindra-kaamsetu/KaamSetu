@@ -1,10 +1,9 @@
-```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>KaamSetu | Local Job & Labour Finder</title>
+<title>KaamSetu | Local Job & Daily Labour Finder</title>
 
 <style>
 * {
@@ -14,9 +13,7 @@
     font-family: Arial, sans-serif;
 }
 
-html {
-    scroll-behavior: smooth;
-}
+html { scroll-behavior: smooth; }
 
 body {
     background: #f8fafc;
@@ -41,20 +38,16 @@ header {
     color: #0d9488;
 }
 
-.logo span {
-    color: #f59e0b;
-}
+.logo span { color: #f59e0b; }
 
 nav a {
     text-decoration: none;
     color: #334155;
-    margin-left: 25px;
+    margin-left: 22px;
     font-weight: 600;
 }
 
-nav a:hover {
-    color: #0d9488;
-}
+nav a:hover { color: #0d9488; }
 
 .hero {
     padding: 85px 7%;
@@ -67,9 +60,7 @@ nav a:hover {
     margin-bottom: 18px;
 }
 
-.hero h1 span {
-    color: #0d9488;
-}
+.hero h1 span { color: #0d9488; }
 
 .hero p {
     font-size: 17px;
@@ -90,6 +81,7 @@ nav a:hover {
 
 .search-box input {
     flex: 1;
+    min-width: 0;
     padding: 14px;
     border: 1px solid #ddd;
     border-radius: 7px;
@@ -106,13 +98,9 @@ button {
     font-weight: bold;
 }
 
-button:hover {
-    background: #0f766e;
-}
+button:hover { background: #0f766e; }
 
-.section {
-    padding: 65px 7%;
-}
+.section { padding: 65px 7%; }
 
 .section-title {
     text-align: center;
@@ -134,6 +122,7 @@ button:hover {
     box-shadow: 0 3px 15px #00000008;
     cursor: pointer;
     border: 1px solid #e2e8f0;
+    transition: 0.3s;
 }
 
 .category:hover {
@@ -160,9 +149,7 @@ button:hover {
     box-shadow: 0 3px 15px #00000008;
 }
 
-.worker-card h3 {
-    margin: 12px 0;
-}
+.worker-card h3 { margin: 12px 0; }
 
 .worker-card p {
     color: #64748b;
@@ -199,6 +186,7 @@ button:hover {
     text-align: center;
     grid-column: 1 / -1;
     color: #64748b;
+    padding: 20px;
 }
 
 .cta {
@@ -213,9 +201,7 @@ button:hover {
     margin-bottom: 15px;
 }
 
-.cta p {
-    margin-bottom: 22px;
-}
+.cta p { margin-bottom: 22px; }
 
 .cta button {
     background: white;
@@ -225,4 +211,206 @@ button:hover {
 footer {
     background: #0f172a;
     color: white;
-    text-align
+    text-align: center;
+    padding: 25px;
+}
+
+footer p {
+    color: #cbd5e1;
+    margin-top: 8px;
+    font-size: 14px;
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #0009;
+    z-index: 20;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+}
+
+.modal-content {
+    background: white;
+    padding: 28px;
+    border-radius: 12px;
+    width: 100%;
+    max-width: 400px;
+}
+
+.modal-content h2 { margin-bottom: 20px; }
+
+.modal-content input,
+.modal-content select {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+}
+
+.close {
+    float: right;
+    background: #e2e8f0;
+    color: #334155;
+    padding: 7px 12px;
+}
+
+@media(max-width: 700px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav a {
+        margin: 0 7px;
+        font-size: 13px;
+    }
+
+    .hero h1 { font-size: 30px; }
+
+    .search-box { flex-direction: column; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">Kaam<span>Setu</span></div>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#categories">Services</a>
+        <a href="#workers">Workers</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+    <h1>Find the Right Worker <span>Near You</span></h1>
+    <p>Connect with trusted local workers for your daily needs.<br>
+    कामगार शोधा, काम मिळवा!</p>
+
+    <div class="search-box">
+        <input type="text" id="searchInput"
+        placeholder="Search Electrician, Plumber...">
+
+        <input type="text" id="locationInput"
+        placeholder="Enter location">
+
+        <button onclick="searchWorkers()">Search</button>
+    </div>
+</section>
+
+<section class="section" id="categories">
+    <h2 class="section-title">Explore Our Services</h2>
+
+    <div class="categories">
+        <div class="category" onclick="filterCategory('Electrician')">
+            <div class="icon">⚡</div>
+            <h3>Electrician</h3>
+        </div>
+
+        <div class="category" onclick="filterCategory('Plumber')">
+            <div class="icon">🔧</div>
+            <h3>Plumber</h3>
+        </div>
+
+        <div class="category" onclick="filterCategory('Painter')">
+            <div class="icon">🎨</div>
+            <h3>Painter</h3>
+        </div>
+
+        <div class="category" onclick="filterCategory('Carpenter')">
+            <div class="icon">🪚</div>
+            <h3>Carpenter</h3>
+        </div>
+
+        <div class="category" onclick="filterCategory('Labour')">
+            <div class="icon">👷</div>
+            <h3>Daily Labour</h3>
+        </div>
+
+        <div class="category" onclick="filterCategory('Mechanic')">
+            <div class="icon">🔩</div>
+            <h3>Mechanic</h3>
+        </div>
+    </div>
+</section>
+
+<section class="section" id="workers">
+    <h2 class="section-title">Available Local Workers</h2>
+
+    <div class="workers" id="workerList">
+
+        <div class="worker-card" data-category="Electrician" data-location="Kolhapur">
+            <div class="worker-icon">👨‍🔧</div>
+            <h3>Rahul Patil</h3>
+            <p>⚡ Electrician</p>
+            <p>📍 Kolhapur</p>
+            <span class="badge">Available</span>
+            <button onclick="openBooking('Rahul Patil')">Book Now</button>
+        </div>
+
+        <div class="worker-card" data-category="Plumber" data-location="Kolhapur">
+            <div class="worker-icon">👨‍🔧</div>
+            <h3>Akash Jadhav</h3>
+            <p>🔧 Plumber</p>
+            <p>📍 Kolhapur</p>
+            <span class="badge">Available</span>
+            <button onclick="openBooking('Akash Jadhav')">Book Now</button>
+        </div>
+
+        <div class="worker-card" data-category="Painter" data-location="Ichalkaranji">
+            <div class="worker-icon">👨‍🎨</div>
+            <h3>Ramesh Shinde</h3>
+            <p>🎨 Painter</p>
+            <p>📍 Ichalkaranji</p>
+            <span class="badge">Available</span>
+            <button onclick="openBooking('Ramesh Shinde')">Book Now</button>
+        </div>
+
+        <div class="worker-card" data-category="Carpenter" data-location="Kolhapur">
+            <div class="worker-icon">🪚</div>
+            <h3>Sagar More</h3>
+            <p>🪚 Carpenter</p>
+            <p>📍 Kolhapur</p>
+            <span class="badge">Available</span>
+            <button onclick="openBooking('Sagar More')">Book Now</button>
+        </div>
+
+        <div class="worker-card" data-category="Labour" data-location="Gargoti">
+            <div class="worker-icon">👷</div>
+            <h3>Vijay Pawar</h3>
+            <p>👷 Daily Labour</p>
+            <p>📍 Gargoti</p>
+            <span class="badge">Available</span>
+            <button onclick="openBooking('Vijay Pawar')">Book Now</button>
+        </div>
+
+        <div class="worker-card" data-category="Mechanic" data-location="Kolhapur">
+            <div class="worker-icon">🔩</div>
+            <h3>Prasad Kadam</h3>
+            <p>🔩 Mechanic</p>
+            <p>📍 Kolhapur</p>
+            <span class="badge">Available</span>
+            <button onclick="openBooking('Prasad Kadam')">Book Now</button>
+        </div>
+
+    </div>
+</section>
+
+<section class="cta" id="contact">
+    <h2>Are You a Skilled Worker?</h2>
+    <p>Register yourself and connect with customers near you.</p>
+    <button onclick="openBooking('Worker Registration')">
+        Register as Worker
+    </button>
+</section>
+
+<footer>
+    <h2>KaamSetu</h2>
+    <p>Connecting Local Workers With Opportunities.</p>
+    <p>© 202
